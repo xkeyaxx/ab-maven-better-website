@@ -1,0 +1,17 @@
+import Link from "next/link";
+import { ArrowRight, Sparkles, Clock3 } from "lucide-react";
+import { services } from "@/lib/catalog";
+
+export default function HomePage() {
+  return <>
+    <section className="editorial-hero">
+      <div className="hero-copy"><span className="eyebrow">WELCOME TO AB MAVEN</span><h1>The makeup<br/><em>of you.</em></h1><p>Makeup artistry that starts with your individuality. From quiet confidence to full-on celebration, your look should always feel like yours.</p><div className="hero-actions"><Link className="btn btn-gold" href="/booking">Book your appointment <ArrowRight size={17}/></Link><Link className="text-link" href="/shop">Explore the beauty edit <ArrowRight size={16}/></Link></div><div className="hero-footnote"><span>01 /</span> PERSONAL BEAUTY · THOUGHTFUL ARTISTRY · YOUR MOMENT</div></div>
+      <div className="hero-art" aria-label="Abstract champagne-gold makeup brush illustration"><div className="hero-art-ring ring-one"/><div className="hero-art-ring ring-two"/><div className="hero-art-orb"/><div className="hero-brush"><span className="brush-bristles"/><span className="brush-ferrule"/><span className="brush-handle"/></div><span className="art-caption art-caption-top">A LOOK THAT FEELS LIKE YOU</span><span className="art-caption art-caption-bottom">AB · BEAUTY STUDIO</span></div>
+      <div className="hero-side-label">BEAUTY, ON YOUR TERMS</div>
+    </section>
+    <section className="intro-section section-wrap"><div className="intro-icon"><Sparkles/></div><span className="eyebrow">THE AB MAVEN EXPERIENCE</span><h2>Not a new you.<br/><em>Just more of you.</em></h2><p>We believe makeup should feel as beautiful as it looks. Every detail is considered, every face is individual, and every appointment is an opportunity to celebrate what makes you, you.</p></section>
+    <section className="section-wrap services-section"><div className="section-heading"><div><span className="eyebrow">OUR SERVICES</span><h2>Your moment, <em>your kind of glam.</em></h2></div><Link className="text-link" href="/booking">View booking options <ArrowRight size={16}/></Link></div><div className="service-grid">{services.slice(0,4).map((s,i)=><article className="service-card" key={s.id}><div className="service-number">0{i+1}</div><span className="service-category">{s.category}</span><h3>{s.name}</h3><p>{s.tagline}</p><div className="service-meta"><span><Clock3 size={14}/> {s.duration}</span><strong>₦{s.price.toLocaleString("en-NG")}</strong></div><ul>{s.includes.slice(0,3).map(x=><li key={x}>{x}</li>)}</ul><Link href={`/booking?service=${s.id}`} className="card-link">Book this look <ArrowRight size={15}/></Link></article>)}</div></section>
+    <section className="quote-band"><div className="quote-mark">“</div><p>There is no one way to be beautiful.<br/><em>There is only your way.</em></p><span>THE AB MAVEN PROMISE</span></section>
+    <section className="shop-promo section-wrap"><div className="promo-art"><div className="promo-art-circle"/><div className="promo-art-brush"/><span>THE BEAUTY EDIT</span></div><div><span className="eyebrow">THE BEAUTY EDIT</span><h2>Little luxuries.<br/><em>Picked for your ritual.</em></h2><p>Explore beauty tools and essentials to complement your routine. A considered collection, ready for your beauty bag.</p><Link className="btn btn-outline" href="/shop">Shop the collection <ArrowRight size={16}/></Link></div></section>
+  </>;
+}
